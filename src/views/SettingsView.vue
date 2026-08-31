@@ -1,0 +1,4 @@
+<script setup lang="ts">
+import { useRouter } from 'vue-router'; import { useAuthStore } from '@/stores/auth'
+const auth = useAuthStore(); const router = useRouter(); async function logout() { await auth.logout(); router.push('/login') }
+</script><template><div><section class="page-heading"><div><p class="overline">设置</p><h1>客户端信息</h1><p>当前版本仅包含前端静态展示与接口预留。</p></div></section><section class="settings-grid"><article class="panel"><p class="panel-title">账号</p><p>当前使用前端演示入口。真实登录、注册与角色数据将在认证服务接入后启用。</p><el-button @click="logout">退出演示</el-button></article><article class="panel"><p class="panel-title">服务状态</p><dl class="service-status"><div><dt>账号服务</dt><dd>接口已预留</dd></div><div><dt>角色与装备</dt><dd>接口已预留</dd></div><div><dt>交易行与聊天</dt><dd>接口已预留</dd></div></dl></article><article class="panel"><p class="panel-title">客户端版本</p><p>摸鱼大陆前端原型 0.1.0</p></article></section></div></template>
